@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cuestionario Culinario 🍳</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap');
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #ffe7d1, #ffb347);
+      margin: 0;
+      padding: 0 20px 40px;
+      color: #4a2c0f;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0 10px;
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      margin: 0;
+      color: #d94f04;
+      text-shadow: 1px 1px 3px #fff2e6;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 8px;
+      font-style: italic;
+      color: #7a4a01;
+    }
+
+    form {
+      max-width: 700px;
+      background: #fff7f0cc;
+      margin: 30px auto;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #6a3e00;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      margin-top: 6px;
+      border: 2px solid #ff8c00;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      font-family: 'Open Sans', sans-serif;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #d94f04;
+      outline: none;
+      background: #fff2e6;
+    }
+
+    textarea {
+      min-height: 80px;
+    }
+
+    button {
+      background: #d94f04;
+      color: #fff;
+      font-weight: 700;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(217,79,4,0.6);
+      transition: background-color 0.3s ease;
+      display: block;
+      margin: 0 auto;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #b73e02;
+      box-shadow: 0 6px 14px rgba(183,62,2,0.8);
+    }
+
+    /* Imagen arriba del form */
+    .header-img {
+      display: block;
+      margin: 0 auto 20px;
+      width: 120px;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(217,79,4,0.4);
+    }
+
+    /* Footer con pequeña imagen */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #7a4a01;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    footer img {
+      width: 30px;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 480px) {
+      form {
+        padding: 20px;
+      }
+      header h1 {
+        font-size: 2.2rem;
+      }
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img class="header-img" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=120&q=80" alt="Utensilios de cocina" />
+    <h1>Cuestionario Culinario 🍳</h1>
+    <p>¡Cuéntanos sobre tus gustos y secretos en la cocina!</p>
+  </header>
+
+  <form action="https://formspree.io/f/xkgzlgyy" method="POST" >
+
+    <label>
+      1. Tu nombre completo:
+      <input type="text" name="nombre" required />
+    </label>
+
+    <label>
+      2. Tu correo electrónico:
+      <input type="email" name="email" required />
+    </label>
+
+    <label>
+      3. ¿Cuál es tu tipo de cocina favorita?
+      <select name="tipo_cocina" required>
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Italiana">Italiana</option>
+        <option value="Mexicana">Mexicana</option>
+        <option value="Japonesa">Japonesa</option>
+        <option value="Mediterránea">Mediterránea</option>
+        <option value="Vegetariana">Vegetariana</option>
+        <option value="Otras">Otras</option>
+      </select>
+    </label>
+
+    <label>
+      4. ¿Con qué frecuencia cocinas en casa?
+      <select name="frecuencia_cocina" required>
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Diariamente">Diariamente</option>
+        <option value="Varias veces a la semana">Varias veces a la semana</option>
+        <option value="Ocasionalmente">Ocasionalmente</option>
+        <option value="Casi nunca">Casi nunca</option>
+      </select>
+    </label>
+
+    <label>
+      5. ¿Cuál es tu plato estrella o especialidad?
+      <input type="text" name="plato_estrella" placeholder="Ej: Lasagna" />
+    </label>
+
+    <label>
+      6. ¿Prefieres recetas rápidas o platos elaborados?
+      <select name="tipo_recetas" required>
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Rápidas">Rápidas</option>
+        <option value="Elaboradas">Elaboradas</option>
+        <option value="Ambas">Ambas</option>
+      </select>
+    </label>
+
+    <label>
+      7. ¿Qué ingrediente no puede faltar en tu cocina?
+      <input type="text" name="ingrediente_favorito" />
+    </label>
+
+    <label>
+      8. ¿Te interesa aprender técnicas culinarias específicas? Si es así, ¿cuáles?
+      <textarea name="tecnicas_culinarias" placeholder="Ej: Panadería, cocina molecular..."></textarea>
+    </label>
+
+    <label>
+      9. ¿Sigues alguna dieta especial? (vegetariana, keto, sin gluten, etc.)
+      <input type="text" name="dieta_especial" />
+    </label>
+
+    <label>
+      10. ¿Quieres recibir nuestro boletín semanal con recetas y tips?
+      <select name="boletin" required>
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+
+    <!-- Campo oculto para referencia -->
+    <input type="hidden" name="_replyto" value="ramiloren18@gmail.com" />
+
+    <button type="submit">Enviar respuestas 🍽️</button>
+
+  </form>
+
+  <footer>
+    Hecho con ❤️ para amantes de la cocina
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Chef hat icon" />
+  </footer>
+
+</body>
+</html>
+
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Italiana">Italiana</option>
+        <option value="Mexicana">Mexicana</option>
+        <option value="Japonesa">Japonesa</option>
+        <option value="Mediterránea">Mediterránea</option>
+        <option value="Vegetariana">Vegetariana</option>
+        <option value="Otras">Otras</option>
+      </select>
+    </label>
+
+    <label>
+      4. ¿Con qué frecuencia cocinas en casa?
+      <select name="frecuencia_cocina" required>
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Diariamente">Diariamente</option>
+        <option value="Varias veces a la semana">Varias veces a la semana</option>
+        <option value="Ocasionalmente">Ocasionalmente</option>
+        <option value="Casi nunca">Casi nunca</option>
+      </select>
+    </label>
+
+    <label>
+      5. ¿Cuál es tu plato estrella o especialidad?
+      <input type="text" name="plato_estrella" placeholder="Ej: Lasagna" />
+    </label>
+
+    <label>
+      6. ¿Prefieres recetas rápidas o platos elaborados?
+      <select name="tipo_recetas" required>
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Rápidas">Rápidas</option>
+        <option value="Elaboradas">Elaboradas</option>
+        <option value="Ambas">Ambas</option>
+      </select>
+    </label>
+
+    <label>
+      7. ¿Qué ingrediente no puede faltar en tu cocina?
+      <input type="text" name="ingrediente_favorito" />
+    </label>
+
+    <label>
+      8. ¿Te interesa aprender técnicas culinarias específicas? Si es así, ¿cuáles?
+      <textarea name="tecnicas_culinarias" placeholder="Ej: Panadería, cocina molecular..."></textarea>
+    </label>
+
+    <label>
+      9. ¿Sigues alguna dieta especial? (vegetariana, keto, sin gluten, etc.)
+      <input type="text" name="dieta_especial" />
+    </label>
+
+    <label>
+      10. ¿Quieres recibir nuestro boletín semanal con recetas y tips?
+      <select name="boletin" required>
+        <option value="" disabled selected>Selecciona una opción</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+      </select>
+    </label>
+
+    <!-- Campo oculto para referencia -->
+    <input type="hidden" name="_replyto" value="ramiloren18@gmail.com" />
+
+    <button type="submit">Enviar respuestas 🍽️</button>
+
+  </form>
+
+</body>
+</html>

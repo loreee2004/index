@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cocina Española 🇪🇸 | Sabores y Tradición</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Roboto:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+  /* Reset y tipografías */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f7f5f2;
+    color: #5f4b3a;
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #d56a42, #f19c42);
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+  header h1 {
+    font-size: 3.5rem;
+    letter-spacing: 0.1em;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  header p {
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: italic;
+    margin-top: 1rem;
+  }
+
+  nav {
+    background: #f19c42;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 1rem 0;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+  }
+  nav a {
+    color: #4b3c2a;
+    text-decoration: none;
+    font-size: 1.1rem;
+    position: relative;
+  }
+  nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #d56a42;
+    transition: width 0.3s ease;
+  }
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+  }
+
+  section {
+    margin-bottom: 5rem;
+  }
+  section h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #d56a42;
+    padding-bottom: 0.5rem;
+    color: #d56a42;
+  }
+
+  section p {
+    font-size: 1.2rem;
+    color: #6b4f32;
+  }
+
+  /* Galería de platos */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  figure {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  figure:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+  }
+  figure img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    height: 200px;
+  }
+  figcaption {
+    padding: 1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #5f4b3a;
+    text-align: center;
+  }
+
+  /* Recursos */
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul li {
+    margin-bottom: 1rem;
+  }
+  ul li a {
+    color: #d56a42;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.25s ease;
+  }
+  ul li a:hover {
+    color: #5f4b3a;
+    text-decoration: underline;
+  }
+
+  /* Formulario */
+  form {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 750px;
+    margin: 0 auto;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #5f4b3a;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid #d19a5d;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+    resize: vertical;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #d56a42;
+    outline: none;
+    background: #fdf5e6;
+  }
+
+  textarea {
+    min-height: 100px;
+  }
+
+  button {
+    display: block;
+    margin: 2rem auto 0;
+    background: #d56a42;
+    color: white;
+    border: none;
+    padding: 1.2rem 3.5rem;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  button:hover {
+    background: #b75d34;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Footer */
+  footer {
+    background: #d56a42;
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 1px;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 2.5rem;
+    }
+    header p {
+      font-size: 1rem;
+    }
+    nav {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+    form {
+      padding: 1.5rem;
+    }
+    button {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cocina Española 🇪🇸</h1>
+  <p>Sabores y Tradición que enamoran</p>
+</header>
+
+<nav>
+  <a href="#historia">Historia</a>
+  <a href="#platos">Platos Típicos</a>
+  <a href="#recursos">Recursos</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<main>
+  <section id="historia">
+    <h2>Historia de la Cocina Española</h2>
+    <p>
+      La gastronomía española es una de las más reconocidas y variadas del mundo, con influencias de la cultura mediterránea, árabe y romana. Destacan por el uso de ingredientes frescos y la combinación de sabores intensos y tradicionales que varían según la región.
+    </p>
+  </section>
+
+  <section id="platos">
+    <h2>Platos Típicos</h2>
+    <div class="gallery" aria-label="Galería de platos típicos españoles">
+      <figure>
+        <img src="paella.jpg" alt="Paella Valenciana" />
+        <figcaption>Paella Valenciana</figcaption>
+      </figure>
+      <figure>
+        <img src="gazpacho.jpg" />
+        <figcaption>Gazpacho Andaluz</figcaption>
+      </figure>
+      <figure>
+        <img src="tortilla.jpg" />
+        <figcaption>Tortilla Española</figcaption>
+      </figure>
+      <figure>
+        <img src="jamón.jpg" />
+        <figcaption>Jamón Ibérico</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="recursos">
+    <h2>Recursos y Enlaces Útiles</h2>
+    <ul>
+      <li><a href="https://www.spain.info/es/gastronomia/" target="_blank" rel="noopener noreferrer">Turismo gastronómico en España (Spain.info)</a></li>
+      <li><a href="https://www.recetasderechupete.com/cocina-espanola/" target="_blank" rel="noopener noreferrer">Recetas de cocina española - Recetas de rechupete</a></li>
+      <li><a href="https://www.bbcgoodfood.com/recipes/collection/spanish" target="_blank" rel="noopener noreferrer">BBC Good Food: Recetas españolas</a></li>
+      <li><a href="https://es.wikipedia.org/wiki/Gastronom%C3%ADa_de_Espa%C3%B1a" target="_blank" rel="noopener noreferrer">Gastronomía de España - Wikipedia</a></li>
+    </ul>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>¿Quieres enviarnos tus preguntas o compartir tus recetas favoritas? Llena el siguiente formulario:</p>
+
+    <form action="https://formspree.io/f/xkgzlgyy" method="POST" >
+      <label>
+        1. Tu nombre completo:
+        <input type="text" name="nombre" required />
+      </label>
+
+      <label>
+        2. Tu correo electrónico:
+        <input type="email" name="email" required />
+      </label>
+
+      <label>
+        3. ¿Cuál es tu plato español favorito?
+        <input type="text" name="plato_favorito" required />
+      </label>
+
+      <label>
+        4. ¿Con qué frecuencia cocinas comida española?
+        <select name="frecuencia" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="Diario">Diario</option>
+          <option value="Varias veces a la semana">Varias veces a la semana</option>
+          <option value="Una vez a la semana">Una vez a la semana</option>
+          <option value="Pocas veces">Pocas veces</option>
+        </select>
+      </label>
+
+      <label>
+        5. ¿Prefieres recetas rápidas o elaboradas?
+        <select name="tipo_recetas" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="Rápidas">Rápidas</option>
+          <option value="Elaboradas">Elaboradas</option>
+          <option value="Ambas">Ambas</option>
+        </select>
+      </label>
+
+      <label>
+        6. ¿Has visitado España alguna vez?
+        <select name="visitado_espana" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="Sí">Sí</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+
+      <label>
+        7. ¿Qué te gustaría aprender sobre la cocina española?
+        <textarea name="aprendizaje" placeholder="Escribe aquí..." required></textarea>
+      </label>
+
+      <label>
+        8. ¿Utilizas ingredientes locales o importados?
+        <select name="ingredientes" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="Locales">Locales</option>
+          <option value="Importados">Importados</option>
+          <option value="Ambos">Ambos</option>
+        </select>
+      </label>
+
+      <label>
+        9. ¿Quieres recibir recetas y novedades por correo?
+        <select name="recibir_novedades" required>
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="Sí">Sí</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+
+      <label>
+        10. ¿Algún comentario o sugerencia adicional?
+        <textarea name="comentarios" placeholder="Escribe aquí..."></textarea>
+      </label>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Cocina Española. Todos los derechos reservados.
+</footer>
+
+</body>
+</html>
